@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluation Test - Modal Verbs (B2)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .hidden-view { display: none !important; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+
+    <header class="bg-indigo-600 text-white p-4 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">Unit 5: Modal Verbs Evaluation (B2)</h1>
+            <div id="timerDisplay" class="hidden-view text-lg font-mono bg-indigo-800 px-4 py-1 rounded-full border border-indigo-400">
+                Time: <span id="timeText">15:00</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8 max-w-4xl">
+        
+        <div id="loginView" class="glass-panel rounded-2xl p-8 max-w-md mx-auto mt-10">
+            <h2 class="text-2xl font-bold text-center mb-6 text-indigo-700">Student Login</h2>
+            <p class="text-sm text-gray-600 mb-6 text-center">Please enter your full name. It will be converted to lowercase automatically. <br><strong class="text-red-500">Attention: You only have one attempt!</strong></p>
+            
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-1" for="studentName">Full Name:</label>
+                <input type="text" id="studentName" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors" placeholder="e.g., john doe" autocomplete="off">
+            </div>
+            
+            <div id="loginError" class="hidden-view bg-red-100 text-red-700 p-3 rounded-lg mb-4 text-sm font-medium"></div>
+            
+            <button id="loginBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg transition-colors flex justify-center items-center">
+                <span id="loginBtnText">Start Test</span>
+                <svg id="loginLoading" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white hidden-view" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+            </button>
+        </div>
+
+        <div id="testView" class="hidden-view glass-panel rounded-2xl p-6 md:p-8 mt-4">
+            <div class="mb-8 border-b pb-4">
+                <h2 class="text-2xl font-bold text-gray-800">Test: Modal Verbs (Present & Past)</h2>
+                <p class="text-gray-600 mt-2">Read the instructions carefully. The test will automatically submit when the time is up.</p>
+            </div>
+
+            <form id="quizForm">
+                <div class="mb-10">
+                    <h3 class="text-xl font-semibold text-indigo-700 mb-4">Part 1: Multiple Choice in Context</h3>
+                    <p class="mb-6 italic text-gray-700 bg-indigo-50 p-4 rounded border-l-4 border-indigo-400">
+                        Read the text below and choose the correct modal verbs for each gap to complete the investigation report.
+                    </p>
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 text-lg leading-loose text-justify">
+                        Yesterday, a famous painting was stolen from the local museum. The police think the thieves 
+                        (1) <select id="q1" class="border-b-2 border-indigo-300 focus:border-indigo-600 outline-none bg-gray-50 text-indigo-700 font-medium px-2 py-1 mx-1 rounded"><option value="">-- select --</option><option value="a">must enter</option><option value="b">must have entered</option><option value="c">should enter</option><option value="d">can't enter</option></select> 
+                        through the roof, as the main doors were still locked from the inside. They 
+                        (2) <select id="q2" class="border-b-2 border-indigo-300 focus:border-indigo-600 outline-none bg-gray-50 text-indigo-700 font-medium px-2 py-1 mx-1 rounded"><option value="">-- select --</option><option value="a">must be</option><option value="b">should have been</option><option value="c">can't be</option><option value="d">needn't be</option></select> 
+                        highly skilled professionals, because they bypassed the complex laser security system effortlessly. The museum director is devastated; he admits he 
+                        (3) <select id="q3" class="border-b-2 border-indigo-300 focus:border-indigo-600 outline-none bg-gray-50 text-indigo-700 font-medium px-2 py-1 mx-1 rounded"><option value="">-- select --</option><option value="a">must update</option><option value="b">can't have updated</option><option value="c">should have updated</option><option value="d">had to update</option></select> 
+                        the security software last week, but he completely forgot. Now, the investigators 
+                        (4) <select id="q4" class="border-b-2 border-indigo-300 focus:border-indigo-600 outline-none bg-gray-50 text-indigo-700 font-medium px-2 py-1 mx-1 rounded"><option value="">-- select --</option><option value="a">might</option><option value="b">have to</option><option value="c">ought</option><option value="d">could</option></select> 
+                        interrogate all the staff members. The detective hopes that someone 
+                        (5) <select id="q5" class="border-b-2 border-indigo-300 focus:border-indigo-600 outline-none bg-gray-50 text-indigo-700 font-medium px-2 py-1 mx-1 rounded"><option value="">-- select --</option><option value="a">should notice</option><option value="b">must notice</option><option value="c">can't have noticed</option><option value="d">might have noticed</option></select> 
+                        something unusual during the day.
+                    </div>
+                </div>
+
+                <div class="mb-10">
+                    <h3 class="text-xl font-semibold text-indigo-700 mb-4">Part 2: Sentence Completion</h3>
+                    <p class="mb-6 italic text-gray-700 bg-indigo-50 p-4 rounded border-l-4 border-indigo-400">
+                        Complete the sentences using an appropriate modal verb. You must figure out the meaning from the context (present or past). <br>
+                        <em>Example: It's raining heavily. You <u>must</u> take an umbrella.</em>
+                    </p>
+
+                    <div class="mb-4 bg-white p-5 rounded-lg shadow-sm border border-gray-100 flex flex-col md:flex-row md:items-center">
+                        <span class="font-medium mr-2">6. You</span>
+                        <input type="text" id="q6" class="border-b-2 border-gray-400 focus:border-indigo-600 outline-none px-2 py-1 text-center font-mono text-indigo-700 w-32 mb-2 md:mb-0" placeholder="modal verb" autocomplete="off">
+                        <span class="font-medium ml-2">touch that wire! It's extremely dangerous.</span>
+                    </div>
+
+                    <div class="mb-4 bg-white p-5 rounded-lg shadow-sm border border-gray-100 flex flex-col md:flex-row md:items-center">
+                        <span class="font-medium mr-2">7. I'm not sure where Sarah is. She</span>
+                        <input type="text" id="q7" class="border-b-2 border-gray-400 focus:border-indigo-600 outline-none px-2 py-1 text-center font-mono text-indigo-700 w-32 mb-2 md:mb-0" placeholder="modal verb" autocomplete="off">
+                        <span class="font-medium ml-2">be stuck in traffic.</span>
+                    </div>
+
+                    <div class="mb-4 bg-white p-5 rounded-lg shadow-sm border border-gray-100 flex flex-col md:flex-row md:items-center">
+                        <span class="font-medium mr-2">8. You</span>
+                        <input type="text" id="q8" class="border-b-2 border-gray-400 focus:border-indigo-600 outline-none px-2 py-1 text-center font-mono text-indigo-700 w-40 mb-2 md:mb-0" placeholder="modal verb" autocomplete="off">
+                        <span class="font-medium ml-2">brought a gift! That wasn't necessary, but thank you so much.</span>
+                    </div>
+                    
+                    <div class="mb-4 bg-white p-5 rounded-lg shadow-sm border border-gray-100 flex flex-col md:flex-row md:items-center">
+                        <span class="font-medium mr-2">9. When I was young, I</span>
+                        <input type="text" id="q9" class="border-b-2 border-gray-400 focus:border-indigo-600 outline-none px-2 py-1 text-center font-mono text-indigo-700 w-32 mb-2 md:mb-0" placeholder="modal verb" autocomplete="off">
+                        <span class="font-medium ml-2">run for miles without getting tired.</span>
+                    </div>
+                </div>
+
+                <button type="button" id="submitBtn" class="w-full md:w-auto md:px-10 bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg shadow-lg transition-colors float-right flex items-center justify-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span id="submitBtnText">Show Grade & Answers</span>
+                    <svg id="submitLoading" class="animate-spin ml-3 h-5 w-5 text-white hidden-view" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                </button>
+                <div class="clear-both"></div>
+            </form>
+        </div>
+
+        <!-- Results Modal -->
+        <div id="resultsModal" class="hidden-view fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 backdrop-blur-sm p-4">
+            <div id="modalPrintArea" class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[95vh] overflow-y-auto flex flex-col relative">
+                
+                <div class="p-6 md:p-8 flex-grow">
+                    <!-- Header -->
+                    <div class="text-center mb-6">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 text-green-600 rounded-full mb-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <h2 class="text-3xl font-bold text-gray-800">Test Completed!</h2>
+                        <p class="text-gray-600 mt-2">Student: <span id="resName" class="font-bold capitalize"></span></p>
+                    </div>
+
+                    <!-- Score -->
+                    <div class="bg-indigo-50 rounded-xl p-6 border border-indigo-100 mb-6 text-center">
+                        <p class="text-sm text-indigo-800 uppercase tracking-wide font-bold">Final Grade (Score)</p>
+                        <p class="text-5xl font-black text-indigo-600 mt-2"><span id="scoreDisplay">0</span> / 10</p>
+                        <p class="text-xs text-indigo-500 mt-2 font-medium">+1 point awarded by default</p>
+                    </div>
+
+                    <!-- Answers -->
+                    <div id="answersSummary" class="text-left text-sm text-gray-700">
+                        <!-- Answers injected here -->
+                    </div>
+                </div>
+
+                <!-- Fallback Container -->
+                <div id="fallbackImageContainer" class="hidden-view p-4 md:p-6 bg-green-50 border-t border-green-200" data-html2canvas-ignore="true">
+                    <!-- Image will appear here -->
+                </div>
+
+                <!-- Footer Buttons (Ignored in JPG generation) -->
+                <div class="p-4 md:p-6 border-t bg-gray-50 rounded-b-2xl flex flex-col sm:flex-row gap-3 justify-end" data-html2canvas-ignore="true">
+                    <button id="closeModalBtn" class="px-6 py-2.5 rounded-lg font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-100 transition-colors">
+                        Close Window
+                    </button>
+                    <button id="manualDownloadBtn" class="px-6 py-2.5 rounded-lg font-bold text-white bg-blue-600 hover:bg-blue-700 transition-colors inline-flex items-center justify-center shadow-md">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        Download Result (JPG)
+                    </button>
+                </div>
+                
+            </div>
+        </div>
+
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-modal-test-app';
+        let firebaseConfig = {};
+        try {
+            firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        } catch (e) {
+            console.error("Config missing, falling back to dummy");
+        }
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let currentUser = null;
+        let activeStudentName = "";
+        let timerInterval;
+        const TEST_DURATION_MINUTES = 15;
+
+        const correctAnswers = {
+            q1: "b", 
+            q2: "a", 
+            q3: "c", 
+            q4: "b", 
+            q5: "d", 
+            q6: ["mustnt", "must not", "cant", "cannot", "shouldnt", "should not"],
+            q7: ["might", "may", "could"],
+            q8: ["neednt have", "need not have", "shouldnt have", "should not have", "didnt need to", "didn't need to"],
+            q9: ["could", "was able to"]
+        };
+
+        const displayCorrectAnswers = {
+            q1: "must have entered", 
+            q2: "must be", 
+            q3: "should have updated", 
+            q4: "have to", 
+            q5: "might have noticed", 
+            q6: "mustn't / can't",
+            q7: "might / may / could",
+            q8: "needn't have / didn't need to",
+            q9: "could / was able to"
+        };
+
+        const loginView = document.getElementById('loginView');
+        const testView = document.getElementById('testView');
+        const resultsModal = document.getElementById('resultsModal');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const studentNameInput = document.getElementById('studentName');
+        const loginBtn = document.getElementById('loginBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const loginError = document.getElementById('loginError');
+
+        const initAuth = async () => {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (error) {
+                console.error("Auth error:", error);
+            }
+        };
+        initAuth();
+
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+        });
+
+        studentNameInput.addEventListener('input', (e) => {
+            e.target.value = e.target.value.toLowerCase();
+        });
+
+        loginBtn.addEventListener('click', async () => {
+            if (!currentUser) {
+                showError("Initializing security. Please wait a second and try again.");
+                return;
+            }
+
+            const rawName = studentNameInput.value;
+            const safeName = rawName.toLowerCase().trim().replace(/\s+/g, ' '); 
+            
+            if (safeName.length < 3) {
+                showError("Please enter a valid name (minimum 3 characters).");
+                return;
+            }
+
+            loginBtn.disabled = true;
+            document.getElementById('loginBtnText').classList.add('hidden-view');
+            document.getElementById('loginLoading').classList.remove('hidden-view');
+            loginError.classList.add('hidden-view');
+
+            try {
+                const studentDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'modal_test_attempts', safeName);
+                const docSnap = await getDoc(studentDocRef);
+
+                if (docSnap.exists()) {
+                    showError("Access denied: You have already taken this test! Only one attempt is allowed.");
+                } else {
+                    activeStudentName = safeName;
+                    startTest();
+                }
+            } catch (error) {
+                console.warn(error);
+                // Allow fallback if DB rules restrict read
+                activeStudentName = safeName;
+                startTest();
+            } finally {
+                loginBtn.disabled = false;
+                document.getElementById('loginBtnText').classList.remove('hidden-view');
+                document.getElementById('loginLoading').classList.add('hidden-view');
+            }
+        });
+
+        function showError(msg) {
+            loginError.textContent = msg;
+            loginError.classList.remove('hidden-view');
+        }
+
+        function startTest() {
+            loginView.classList.add('hidden-view');
+            testView.classList.remove('hidden-view');
+            timerDisplay.classList.remove('hidden-view');
+            startTimer(TEST_DURATION_MINUTES * 60);
+        }
+
+        function startTimer(durationInSeconds) {
+            let timer = durationInSeconds;
+            const timeText = document.getElementById('timeText');
+
+            timerInterval = setInterval(() => {
+                let minutes = parseInt(timer / 60, 10);
+                let seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                timeText.textContent = minutes + ":" + seconds;
+
+                if (timer <= 60) {
+                    timerDisplay.classList.add('bg-red-600', 'border-red-400');
+                    timerDisplay.classList.remove('bg-indigo-800', 'border-indigo-400');
+                }
+
+                if (--timer < 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('submitBtnText').textContent = "Time's up...";
+                    evaluateAndSubmit();
+                }
+            }, 1000);
+        }
+
+        function cleanString(str) {
+            if (!str) return "";
+            return str.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"").trim().replace(/\s+/g, ' ');
+        }
+
+        submitBtn.addEventListener('click', () => {
+            evaluateAndSubmit();
+        });
+
+        async function evaluateAndSubmit() {
+            clearInterval(timerInterval);
+            
+            submitBtn.disabled = true;
+            document.getElementById('submitBtnText').textContent = "Processing...";
+            document.getElementById('submitLoading').classList.remove('hidden-view');
+
+            let rawScore = 0;
+            const studentAnswers = {}; 
+
+            for(let i=1; i<=5; i++) {
+                const selected = document.getElementById(`q${i}`).value;
+                studentAnswers[`q${i}`] = selected; 
+                if (selected && selected === correctAnswers[`q${i}`]) {
+                    rawScore++;
+                }
+            }
+
+            for(let i=6; i<=9; i++) {
+                const rawAnswer = document.getElementById(`q${i}`).value;
+                studentAnswers[`q${i}`] = rawAnswer; 
+                const answer = cleanString(rawAnswer);
+                const possibleAnswers = correctAnswers[`q${i}`];
+                if (possibleAnswers.includes(answer)) {
+                    rawScore++;
+                }
+            }
+
+            // Calculation: 9 points from questions + 1 point default = Final Grade out of 10
+            let finalGrade = rawScore + 1;
+
+            showResults(finalGrade, studentAnswers);
+
+            try {
+                const studentDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'modal_test_attempts', activeStudentName);
+                await setDoc(studentDocRef, {
+                    name: activeStudentName,
+                    score: finalGrade,
+                    maxScore: 10,
+                    answers: studentAnswers,
+                    completedAt: new Date().toISOString()
+                });
+            } catch (error) {
+                console.warn("Error saving to database:", error);
+            }
+        }
+
+        function showResults(finalGrade, studentAnswers) {
+            resultsModal.classList.remove('hidden-view');
+            
+            document.getElementById('resName').textContent = activeStudentName;
+            document.getElementById('scoreDisplay').textContent = finalGrade;
+
+            const summaryDiv = document.getElementById('answersSummary');
+            let summaryHTML = '<h3 class="font-bold text-gray-800 mb-4 border-b pb-2">Summary: Your Answers vs. Correct Answers</h3>';
+            summaryHTML += '<div class="space-y-3">';
+
+            for(let i=1; i<=9; i++) {
+                let ansText = studentAnswers[`q${i}`];
+                let isCorrect = false;
+                
+                if (i <= 5) {
+                    isCorrect = ansText === correctAnswers[`q${i}`];
+                    if(ansText) {
+                        ansText = document.querySelector(`#q${i} option[value="${ansText}"]`).text;
+                    } else {
+                        ansText = 'No answer provided';
+                    }
+                } else {
+                    let cleanAns = cleanString(ansText);
+                    isCorrect = correctAnswers[`q${i}`].includes(cleanAns);
+                    if(!ansText || ansText.trim() === '') ansText = 'No answer provided';
+                }
+
+                let color = isCorrect ? 'text-green-600' : 'text-red-500';
+                let icon = isCorrect ? '✓' : '✗';
+                
+                summaryHTML += `
+                <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 shadow-sm">
+                    <p class="font-bold text-gray-700 text-xs uppercase mb-1">Question ${i}</p>
+                    <p class="text-sm">Your answer: <span class="${color} font-bold">${ansText} ${icon}</span></p>
+                    ${!isCorrect ? `<p class="text-indigo-600 font-semibold text-xs mt-1 pt-1 border-t border-gray-200">Correct answer: <strong>${displayCorrectAnswers[`q${i}`]}</strong></p>` : ``}
+                </div>`;
+            }
+            
+            summaryHTML += '</div>';
+            summaryDiv.innerHTML = summaryHTML;
+        }
+
+        function generateJPG() {
+            const manualBtn = document.getElementById('manualDownloadBtn');
+            const originalText = manualBtn.innerHTML;
+            manualBtn.innerHTML = 'Processing image...';
+            manualBtn.disabled = true;
+
+            html2canvas(document.getElementById('modalPrintArea'), {
+                backgroundColor: "#ffffff",
+                scale: 2, 
+                useCORS: true 
+            }).then(canvas => {
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+                
+                try {
+                    const link = document.createElement('a');
+                    link.download = `Grade_${activeStudentName.replace(/\s+/g, '_')}.jpg`;
+                    link.href = dataUrl;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                } catch(err) {
+                    console.warn("Automatic download was blocked by browser.");
+                }
+                
+                const fallbackContainer = document.getElementById('fallbackImageContainer');
+                fallbackContainer.innerHTML = '<p class="text-sm text-green-700 font-bold mb-3 flex items-center"><svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> If the file didn\'t download automatically, long-press (or right-click) the image below and select "Save image":</p>';
+                
+                const img = document.createElement('img');
+                img.src = dataUrl;
+                img.className = "w-full rounded-lg border-2 border-gray-300 shadow-md";
+                fallbackContainer.appendChild(img);
+                fallbackContainer.classList.remove('hidden-view');
+                
+                manualBtn.innerHTML = '<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Re-generate Image';
+                manualBtn.disabled = false;
+            }).catch(err => {
+                console.error("Generation error:", err);
+                manualBtn.innerHTML = originalText;
+                manualBtn.disabled = false;
+                const fallbackContainer = document.getElementById('fallbackImageContainer');
+                fallbackContainer.innerHTML = '<p class="text-sm text-red-600 font-bold mb-3">Error: Could not generate image. Please take a manual screenshot of this window.</p>';
+                fallbackContainer.classList.remove('hidden-view');
+            });
+        }
+
+        document.getElementById('manualDownloadBtn').addEventListener('click', generateJPG);
+
+        document.getElementById('closeModalBtn').addEventListener('click', () => {
+            resultsModal.classList.add('hidden-view');
+        });
+
+    </script>
+</body>
+</html>
